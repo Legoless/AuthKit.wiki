@@ -1,11 +1,11 @@
-# Getting Started
-
-When AuthKit is installed, you need to import it's client implementations:
+After installing AuthKit, you need to import it's client implementations:
 
 ```
 #import <AuthKit/AKFacebook.h>
 #import <AuthKit/AKTwitter.h>
 ```
+
+*If you choose to import <AuthKit/AuthKit.h> this will use all available login sources and should be avoided.*
 
 ### Password Based Authentication
 
