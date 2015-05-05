@@ -78,7 +78,7 @@ Check `AKAuthViewController.h` file for properties and other methods.
 
 ### Adding custom login source
 
-Another service can easily be added by creating `AKClient` subclass and implementing the abstract methods in superclass. See either `AKGitHubClient` or `AKCrashlyticsClient` for example. Login layouts can be implemented subclassing the `AKAuthViewController` class.
+It would be great if you could add your own private login source to already existing services. To do this, you must implement either `AKPasswordLoginSource` or `AKOAuthLoginSource` protocols. You can do this yourself or you can start by subclassing `AKPasswordClient` or `AKOAuthClient` classes. The difference is that `AKOAuthClient` should be able to login without any username or password and thus provide custom UI, such as web view or redirect to another app (or Safari). The navigation is supported if `AKClientManager` is correctly implemented (see OAuth Based Authentication above) in class that implements `UIApplicationDelegate`.
 
 # Advanced
 
