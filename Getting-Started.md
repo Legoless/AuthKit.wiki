@@ -56,8 +56,30 @@ While every login service implementation supports this, the recommeded way is to
 
 ### User interface
 
-AuthKit provides a login screen out of the box and is implemented by `AKAuthViewController` class. The class needs at least one login source (instance of an object that implements `AKLoginSource` protocol) to be used. View controller dynamically adapts to login source and supports both `AKOAuthLoginSource` and `AKPasswordLoginSource` clients. Logging into multiple services is supported.
+AuthKit provides a login screen out of the box and is implemented by `AKAuthViewController` class. The class needs at least one login source (instance of an object that implements `AKLoginSource` protocol) to be used. View controller dynamically adapts to login source and supports both `AKOAuthLoginSource` and `AKPasswordLoginSource` clients. Logging into multiple services at the same time is also supported.
+
+To use the `AKAuthViewController` in your application, you need to implement `AKAuthViewControllerDelegate`, which will notify you when login procedure is finished:
+
+```
+{
+   ...
+   AKAuthViewController* authVC = [[AKAuthViewController alloc] init];
+   authVC.delegate = self;
+   ...
+}
+
+- (void)authViewControllerDidFinish:(AKAuthViewController *)authViewController
+{
+    ...
+}
+```
+
+Check `AKAuthViewController.h` file for properties and other methods.
 
 ### Adding custom login source
 
 Another service can easily be added by creating `AKClient` subclass and implementing the abstract methods in superclass. See either `AKGitHubClient` or `AKCrashlyticsClient` for example. Login layouts can be implemented subclassing the `AKAuthViewController` class.
+
+# Advanced
+
+If you wish to learn more about AuthKit [Architecture](https://github.com/Legoless/AuthKit/wiki/Architecture) or see more examples, open and play with the bundled Demo application.
